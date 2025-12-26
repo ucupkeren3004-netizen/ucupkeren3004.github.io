@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour FC 9 Gathering - Rundown Acara</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Main Container dengan Background Fuso */
+        .main-container {
+            position: relative;
+            min-height: 100vh;
+            background: 
+                linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.9)),
+                url('Mitsubishi-Fuso-Fighter-X-Mendapat-Penyegaran.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 20px;
+        }
+        
+        /* Event Header */
+        .event-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(230, 57, 70, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(230, 57, 70, 0.3);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.2);
+        }
+        
+        .event-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #e63946, #a8dadc, #f1faee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .event-subtitle {
+            font-size: 1.5rem;
+            color: #a8dadc;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .event-date {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #f1faee;
+            padding: 10px 30px;
+            background: rgba(168, 218, 220, 0.2);
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 10px;
+            border: 1px solid rgba(168, 218, 220, 0.4);
+        }
+        
+        /* Industrial Timeline */
+        .timeline-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .day-section {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            border: 1px solid rgba(230, 57, 70, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .day-header {
+            background: linear-gradient(90deg, #e63946, #1d3557);
+            padding: 25px 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .day-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #f1faee;
+            min-width: 60px;
+        }
+        
+        .day-info {
+            flex: 1;
+        }
+        
+        .day-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f1faee;
+            margin-bottom: 5px;
+        }
+        
+        .day-date {
+            color: #a8dadc;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        /* Timeline Items */
+        .timeline-items {
+            padding: 30px 40px;
+        }
+        
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 30px;
+            padding: 25px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border-left: 5px solid;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(230, 57, 70, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.2);
+        }
+        
+        .timeline-item:hover::before {
+            opacity: 1;
+        }
+        
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            background: rgba(29, 53, 87, 0.6);
+            border-radius: 10px;
+            border: 2px solid rgba(168, 218, 220, 0.3);
+            text-align: center;
+        }
+        
+        .time-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .time-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #f1faee;
+            letter-spacing: 1px;
+        }
+        
+        .activity-box {
+            padding: 10px 0;
+        }
+        
+        .activity-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #f1faee;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .activity-desc {
+            color: #a8dadc;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Category Badges */
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+        
+        .category-travel { 
+            background: rgba(41, 128, 185, 0.2); 
+            color: #3498db;
+            border: 1px solid rgba(52, 152, 219, 0.4);
+        }
+        .category-prayer { 
+            background: rgba(46, 204, 113, 0.2); 
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.4);
+        }
+        .category-meal { 
+            background: rgba(230, 126, 34, 0.2); 
+            color: #e67e22;
+            border: 1px solid rgba(230, 126, 34, 0.4);
+        }
+        .category-game { 
+            background: rgba(155, 89, 182, 0.2); 
+            color: #9b59b6;
+            border: 1px solid rgba(155, 89, 182, 0.4);
+        }
+        .category-rest { 
+            background: rgba(149, 165, 166, 0.2); 
+            color: #95a5a6;
+            border: 1px solid rgba(149, 165, 166, 0.4);
+        }
+        .category-activity { 
+            background: rgba(26, 188, 156, 0.2); 
+            color: #1abc9c;
+            border: 1px solid rgba(26, 188, 156, 0.4);
+        }
+        
+        /* Industrial Style Accents */
+        .industrial-border {
+            height: 3px;
+            background: linear-gradient(90deg, #e63946, #1d3557, #a8dadc);
+            margin: 20px 40px;
+            border-radius: 2px;
+        }
+        
+        /* Transportation Theme */
+        .transport-section {
+            text-align: center;
+            padding: 40px;
+            background: rgba(29, 53, 87, 0.5);
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 2px solid rgba(230, 57, 70, 0.3);
+        }
+        
+        .transport-title {
+            font-size: 2rem;
+            color: #f1faee;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .fuso-badge {
+            background: linear-gradient(45deg, #e63946, #1d3557);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-top: 15px;
+            border: 2px solid rgba(168, 218, 220, 0.5);
+        }
+        
+        /* Footer */
+        .event-footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 15px;
+            border-top: 3px solid #e63946;
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #e63946;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .footer-note {
+            color: #a8dadc;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            font-size: 1.1rem;
+        }
+        
+        .important-note {
+            background: rgba(230, 57, 70, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 4px solid #e63946;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .event-title {
+                font-size: 2.5rem;
+            }
+            
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .time-box {
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 20px;
+                padding: 15px 20px;
+            }
+            
+            .day-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .event-title {
+                font-size: 2rem;
+            }
+            
+            .day-title {
+                font-size: 1.5rem;
+            }
+            
+            .timeline-items {
+                padding: 20px;
+            }
+            
+            .day-header {
+                padding: 20px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-item {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* Scroll Animation */
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        
+        /* Industrial Patterns */
+        .pattern-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, transparent 95%, rgba(230, 57, 70, 0.1) 95%),
+                linear-gradient(transparent 95%, rgba(168, 218, 220, 0.1) 95%);
+            background-size: 30px 30px;
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: -1;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Pattern Overlay -->
+        <div class="pattern-overlay"></div>
+        
+        <!-- Event Header -->
+        <div class="event-header">
+            <h1 class="event-title">NGAYAB BERSAMA FINAL ASSEMBLY TRIMMING FC 9</h1>
+            <div class="event-subtitle">Together We Can</div>
+            <div class="event-date">16 - 17 Januari 2026</div>
+        </div>
+        
+        <!-- Transportation Theme Section -->
+        <div class="transport-section">
+            <h2 class="transport-title">
+                <i class="fas fa-truck-moving"></i>
+                RUNDOWN ACARA GATHERING FC 9
+                <i class="fas fa-industry"></i>
+            </h2>
+            <p style="color: #f1faee; max-width: 800px; margin: 0 auto 20px;">
+                Dalam rangka semangat dan kebersamaan persaudaraan keluaga fc 9, 
+                kami mengadakan gathering yang penuh energi dan kolaborasi.
+            </p>
+            <div class="fuso-badge">Power • Performance • Partnership</div>
+        </div>
+        
+        <div class="timeline-container">
+            <!-- Day 1 -->
+            <div class="day-section">
+                <div class="day-header">
+                    <div class="day-number">01</div>
+                    <div class="day-info">
+                        <h2 class="day-title">Hari Pertama</h2>
+                        <div class="day-date">Jumat, 16 Januari 2026</div>
+                    </div>
+                </div>
+                
+                <div class="industrial-border"></div>
+                
+                <div class="timeline-items">
+                    <!-- Item 1 -->
+                    <div class="timeline-item animate-item" style="border-color: #3498db;">
+                        <div class="time-box">
+                            <span class="time-icon">📍</span>
+                            <span class="time-text">05.30</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Kumpul di KRM
+                            </h3>
+                            <p class="activity-desc">Meeting point awal kegiatan gathering team</p>
+                            <div class="category-badge category-travel">
+                                <i class="fas fa-bus"></i> Transportasi
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="timeline-item animate-item" style="border-color: #2ecc71;">
+                        <div class="time-box">
+                            <span class="time-icon">🙏</span>
+                            <span class="time-text">05.30 - 05.45</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-hands-praying"></i>
+                                Briefing dan Doa
+                            </h3>
+                            <p class="activity-desc">Persiapan dan pembukaan acara dengan doa bersama</p>
+                            <div class="category-badge category-prayer">
+                                <i class="fas fa-mosque"></i> Ibadah
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 3 -->
+                    <div class="timeline-item animate-item" style="border-color: #3498db;">
+                        <div class="time-box">
+                            <span class="time-icon">🚌</span>
+                            <span class="time-text">05.45 - 09.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-road"></i>
+                                Perjalanan ke Villa
+                            </h3>
+                            <p class="activity-desc">Perjalanan menggunakan armada Mitsubishi Fuso</p>
+                            <div class="category-badge category-travel">
+                                <i class="fas fa-truck"></i> Transportasi
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 4 -->
+                    <div class="timeline-item animate-item" style="border-color: #2ecc71;">
+                        <div class="time-box">
+                            <span class="time-icon">🕌</span>
+                            <span class="time-text">10.00 - 13.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-clock"></i>
+                                ISHOMA
+                            </h3>
+                            <p class="activity-desc">Sholat Dzuhur, istirahat, dan makan siang</p>
+                            <div class="category-badge category-prayer">
+                                <i class="fas fa-pray"></i> Ibadah
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 5 -->
+                    <div class="timeline-item animate-item" style="border-color: #1abc9c;">
+                        <div class="time-box">
+                            <span class="time-icon">🎤</span>
+                            <span class="time-text">13.00 - 15.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-microphone"></i>
+                                Opening dan Game
+                            </h3>
+                            <p class="activity-desc">Pembukaan acara resmi dan sesi game pertama</p>
+                            <div class="category-badge category-activity">
+                                <i class="fas fa-users"></i> Aktivitas Utama
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 6 -->
+                    <div class="timeline-item animate-item" style="border-color: #2ecc71;">
+                        <div class="time-box">
+                            <span class="time-icon">🕌</span>
+                            <span class="time-text">15.00 - 16.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-sun"></i>
+                                ISHOMA
+                            </h3>
+                            <p class="activity-desc">Sholat Ashar dan coffee break</p>
+                            <div class="category-badge category-prayer">
+                                <i class="fas fa-coffee"></i> Ibadah & Istirahat
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 7 -->
+                    <div class="timeline-item animate-item" style="border-color: #9b59b6;">
+                        <div class="time-box">
+                            <span class="time-icon">🎮</span>
+                            <span class="time-text">16.00 - 17.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-gamepad"></i>
+                                Game Team Building
+                            </h3>
+                            <p class="activity-desc">Sesi permainan untuk meningkatkan kolaborasi team</p>
+                            <div class="category-badge category-game">
+                                <i class="fas fa-puzzle-piece"></i> Game
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 8 -->
+                    <div class="timeline-item animate-item" style="border-color: #95a5a6;">
+                        <div class="time-box">
+                            <span class="time-icon">🛀</span>
+                            <span class="time-text">17.00 - 18.30</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-bath"></i>
+                                ISHOMA dan Mandi
+                            </h3>
+                            <p class="activity-desc">Sholat Maghrib dan persiapan untuk acara malam</p>
+                            <div class="category-badge category-rest">
+                                <i class="fas fa-bed"></i> Istirahat
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 9 -->
+                    <div class="timeline-item animate-item" style="border-color: #e67e22;">
+                        <div class="time-box">
+                            <span class="time-icon">🍽️</span>
+                            <span class="time-text">18.30 - 19.30</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-utensils"></i>
+                                Makan Bareng Malam
+                            </h3>
+                            <p class="activity-desc">Dinner bersama untuk seluruh tim</p>
+                            <div class="category-badge category-meal">
+                                <i class="fas fa-drumstick-bite"></i> Makan
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 10 -->
+                    <div class="timeline-item animate-item" style="border-color: #2ecc71;">
+                        <div class="time-box">
+                            <span class="time-icon">🕌</span>
+                            <span class="time-text">19.30 - 20.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-moon"></i>
+                                Sholat Isya
+                            </h3>
+                            <p class="activity-desc">Sholat berjamaah setelah makan malam</p>
+                            <div class="category-badge category-prayer">
+                                <i class="fas fa-star-and-crescent"></i> Ibadah
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 11 -->
+                    <div class="timeline-item animate-item" style="border-color: #9b59b6;">
+                        <div class="time-box">
+                            <span class="time-icon">🎯</span>
+                            <span class="time-text">20.00 - 21.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-trophy"></i>
+                                Game Malam
+                            </h3>
+                            <p class="activity-desc">Kompetisi game dengan hadiah menarik</p>
+                            <div class="category-badge category-game">
+                                <i class="fas fa-chess-knight"></i> Game
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 12 -->
+                    <div class="timeline-item animate-item" style="border-color: #e63946;">
+                        <div class="time-box">
+                            <span class="time-icon">🔥</span>
+                            <span class="time-text">21.00 - 22.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-campfire"></i>
+                                Obrolan Malam & BBQ
+                            </h3>
+                            <p class="activity-desc">Ngobrol santai sambil bakar sate dan sosis</p>
+                            <div class="category-badge category-activity">
+                                <i class="fas fa-fire"></i> Bonding
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 13 -->
+                    <div class="timeline-item animate-item" style="border-color: #95a5a6;">
+                        <div class="time-box">
+                            <span class="time-icon">💤</span>
+                            <span class="time-text">22.00 - 06.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-moon"></i>
+                                Istirahat Malam
+                            </h3>
+                            <p class="activity-desc">Waktu istirahat untuk memulihkan energi</p>
+                            <div class="category-badge category-rest">
+                                <i class="fas fa-sleeping-bag"></i> Istirahat
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 2 -->
+            <div class="day-section">
+                <div class="day-header">
+                    <div class="day-number">02</div>
+                    <div class="day-info">
+                        <h2 class="day-title">Hari Kedua</h2>
+                        <div class="day-date">Sabtu, 17 Januari 2026</div>
+                    </div>
+                </div>
+                
+                <div class="industrial-border"></div>
+                
+                <div class="timeline-items">
+                    <!-- Item 1 -->
+                    <div class="timeline-item animate-item" style="border-color: #1abc9c;">
+                        <div class="time-box">
+                            <span class="time-icon">🤸</span>
+                            <span class="time-text">06.00 - 06.20</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-running"></i>
+                                Senam Bersama
+                            </h3>
+                            <p class="activity-desc">Dipandu oleh instruktur Pak H. Kebir</p>
+                            <div class="category-badge category-activity">
+                                <i class="fas fa-heartbeat"></i> Kesehatan
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="timeline-item animate-item" style="border-color: #e67e22;">
+                        <div class="time-box">
+                            <span class="time-icon">🥐</span>
+                            <span class="time-text">06.20 - 07.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-coffee"></i>
+                                Sarapan Pagi
+                            </h3>
+                            <p class="activity-desc">Sarapan sehat sebelum aktivitas</p>
+                            <div class="category-badge category-meal">
+                                <i class="fas fa-bacon"></i> Sarapan
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 3 -->
+                    <div class="timeline-item animate-item" style="border-color: #9b59b6;">
+                        <div class="time-box">
+                            <span class="time-icon">🏆</span>
+                            <span class="time-text">07.00 - 08.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-flag-checkered"></i>
+                                Game Final
+                            </h3>
+                            <p class="activity-desc">Sesi game terakhir sebelum penutupan</p>
+                            <div class="category-badge category-game">
+                                <i class="fas fa-crown"></i> Game Final
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 4 -->
+                    <div class="timeline-item animate-item" style="border-color: #1abc9c;">
+                        <div class="time-box">
+                            <span class="time-icon">🎭</span>
+                            <span class="time-text">08.00 - 09.00</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-user-friends"></i>
+                                Acara Bebas
+                            </h3>
+                            <p class="activity-desc">Waktu bebas untuk networking dan foto-foto</p>
+                            <div class="category-badge category-activity">
+                                <i class="fas fa-camera"></i> Networking
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 5 -->
+                    <div class="timeline-item animate-item" style="border-color: #3498db;">
+                        <div class="time-box">
+                            <span class="time-icon">🎒</span>
+                            <span class="time-text">09.00 - 10.30</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-suitcase"></i>
+                                Packing Pulang
+                            </h3>
+                            <p class="activity-desc">Persiapan barang untuk perjalanan pulang</p>
+                            <div class="category-badge category-travel">
+                                <i class="fas fa-luggage-cart"></i> Persiapan
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 6 -->
+                    <div class="timeline-item animate-item" style="border-color: #e63946;">
+                        <div class="time-box">
+                            <span class="time-icon">🎁</span>
+                            <span class="time-text">10.30 - 11.30</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-award"></i>
+                                Closing & Penyerahan Hadiah
+                            </h3>
+                            <p class="activity-desc">Penutupan acara, foto bersama, dan doa</p>
+                            <div class="category-badge category-activity">
+                                <i class="fas fa-gift"></i> Penghargaan
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 7 -->
+                    <div class="timeline-item animate-item" style="border-color: #3498db;">
+                        <div class="time-box">
+                            <span class="time-icon">🚌</span>
+                            <span class="time-text">11.30 - 14.30</span>
+                        </div>
+                        <div class="activity-box">
+                            <h3 class="activity-title">
+                                <i class="fas fa-home"></i>
+                                Perjalanan ke Jakarta
+                            </h3>
+                            <p class="activity-desc">Pulang menggunakan armada Mitsubishi Fuso</p>
+                            <div class="category-badge category-travel">
+                                <i class="fas fa-truck-monster"></i> Transportasi
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Event Footer -->
+        <div class="event-footer">
+            <div class="footer-logo">NGAYAB BERSAMA FINAL ASSEMBLY TRIMMING FC 9</div>
+            <p class="footer-note">
+                Acara ini diselenggarakan dengan semangat dan kebersamaan persaudaraan keluaga fc 9. 
+                Setiap momen dirancang untuk memperkuat kolaborasi dan sinergi tim.
+            </p>
+            
+            <div class="important-note">
+                <h3 style="color: #f1faee; margin-bottom: 10px;">
+                    <i class="fas fa-exclamation-circle"></i> Catatan Penting:
+                </h3>
+                <p style="color: #a8dadc;">
+                    • Mohon hadir tepat waktu sesuai jadwal<br>
+                    • Patuhi semua instruksi dari panitia<br>
+                    • Bawa perlengkapan pribadi secukupnya<br>
+                    • Ikuti protokol keselamatan yang berlaku
+                </p>
+            </div>
+            
+            <div style="margin-top: 30px; color: #95a5a6; font-size: 0.9rem;">
+                <i class="fas fa-industry"></i> Powered by Mitsubishi Fuso Fighter X Spirit
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scroll animation for timeline items
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all timeline items
+        document.querySelectorAll('.timeline-item').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.1}s`;
+            observer.observe(item);
+        });
+
+        // Add hover effects
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(10px) scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0) scale(1)';
+            });
+        });
+
+        // Auto update time for current activities
+        function updateCurrentTime() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            
+            // You can add logic here to highlight current activity based on time
+            console.log(`Current time: ${hours}:${minutes}`);
+        }
+
+        // Update time every minute
+        setInterval(updateCurrentTime, 60000);
+        updateCurrentTime();
+    </script>
+</body>
+</html>
